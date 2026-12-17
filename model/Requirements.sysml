@@ -25,6 +25,8 @@ package SystemRequirements {
         subject p : Perception;
         require constraint { p.depthByMotion }
     }
+    dependency stereoRuleDerivedFromReach from DepthStereo to Needs::ReachAndGrasp;
+    dependency motionRuleDerivedFromReach from DepthMotion to Needs::ReachAndGrasp;
     dependency graspRuleDerivedFromReach from GraspHasDepth to Needs::ReachAndGrasp;
     dependency oneEyeRuleDerivedFromNeed from DepthWithOneEye to Needs::ContinueWithOneEyeFailed;
 }

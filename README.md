@@ -13,3 +13,23 @@ SYSIDE=/path/to/syside python tools/run_mutations.py .   # prints the result tab
 ```
 
 The count depends on which faults one thinks of (15, all by one author). It is not a coverage metric. `syside check` checks syntax and references; the point is what a green result is allowed to mean.
+
+## Post 2 (branch `post-2`): a check that counts is not a check that judges
+
+The same model, the first five faults (M01 to M05), three checks:
+
+| Fault | `syside check` | counting | judging |
+|---|---|---|---|
+| M01 use case loses its link to a need | passes | caught | caught |
+| M02 two verification cases swap their requirements | passes | passes | caught |
+| M03 requirement loses its verification case | passes | caught | caught |
+| M04 requirement derived from the wrong need | passes | passes | caught |
+| M05 requirement loses its derivation from a need | passes | caught | caught |
+
+- `checks/model_checks.py`: both checks, written with the Syside Python library. *Counting* asks whether a link exists. *Judging* also asks whether it points at a stakeholder need and at the expected one.
+- `tools/run_post2.py` prints the table, `mutation-run/post2.md` is its output, `tests/test_post2.py` asserts it.
+- Limit: the model does not say what "right" means, so the judging check needs the `EXPECTED` table in `checks/model_checks.py`. Without that information no tool can judge it.
+
+```
+SYSIDE=/path/to/syside python tools/run_post2.py .
+```
