@@ -40,3 +40,10 @@ Fault M12: a need loses its `@stakeholderNeed` mark. `syside check` still exits 
 
 - `tools/run_post3.py` prints the table, `mutation-run/post3.md` is its output, `tests/test_post3.py` asserts it.
 - Limit: an ID convention is itself hand-written; the net only moves the trust to the naming convention.
+
+## Post 4 (branch `post-4`): what a green proof may claim
+
+`proof/PROOF.md` is the proof statement: the list of checks, "0 findings", and the faults that are known to pass (12 of 15). `proof/checks.json` pins the check list and `proof/known.json` the outcome per fault; `tests/test_post4.py` fails when either changes, so a weakened check cannot pass silently and a check that stops catching a fault is noticed.
+
+- `python tools/run_post4.py .` rewrites the statement and the pinned outcomes.
+- Limit: this is a regression pin on this catalogue of 15 faults, not a coverage claim. The table of use cases per configuration from the post (24 cells: holds, violated, no verdict) belongs to the variant model and is not part of this repository yet.
