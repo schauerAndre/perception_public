@@ -33,3 +33,10 @@ The same model, the first five faults (M01 to M05), three checks:
 ```
 SYSIDE=/path/to/syside python tools/run_post2.py .
 ```
+
+## Post 3 (branch `post-3`): the mark nobody wrote
+
+Fault M12: a need loses its `@stakeholderNeed` mark. `syside check` still exits 0, and a check that selects needs by that mark now judges 2 needs instead of 3, with no finding and no warning. The second net (`checks/mark_checks.py`): every element whose ID starts with `N-` must carry the mark. It reports the forgotten mark as a finding.
+
+- `tools/run_post3.py` prints the table, `mutation-run/post3.md` is its output, `tests/test_post3.py` asserts it.
+- Limit: an ID convention is itself hand-written; the net only moves the trust to the naming convention.
