@@ -1,0 +1,13 @@
+{
+  "index": {
+    "PLEML": "PLEML.sysml"
+  },
+  "created": "2026-10-17T08:00:00Z",
+  "metamodel": "https://www.omg.org/spec/SysML/20250201",
+  "checksum": {
+    "PLEML.sysml": {
+      "value": "a3f23c2531272b4cab684f0f1d1a982a443f0a2cdca824cc893f4004980ae02c",
+      "algorithm": "SHA256"
+    }
+  }
+}
